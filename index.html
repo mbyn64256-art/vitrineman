@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b72">
+<meta name="description" content="ویترین من؛ فروشگاه آنلاین تجهیزات مراقبت، سوند و ملزومات مرتبط با آسیب نخاعی و توانبخشی.">
+<title>ویترین من | تجهیزات مراقبت و آسیب نخاعی</title>
+<style>
+:root{--navy:#123b72;--blue:#2878d0;--pale:#eaf3ff;--ink:#172b4d;--muted:#66758a;--line:#e1eaf5;--bg:#f7faff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.85}a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{max-width:1160px;margin:auto;padding:0 18px}
+.announcement{background:var(--navy);color:#fff;text-align:center;padding:7px 12px;font-size:12px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:23px;font-weight:900;color:var(--navy);white-space:nowrap}.brand span{color:var(--blue)}.links{display:flex;gap:20px;color:#52647e;font-size:13px}.actions{display:flex;gap:8px}.search{width:180px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;outline:none}.cartbtn{border:0;background:var(--navy);color:#fff;border-radius:11px;padding:9px 13px;cursor:pointer}
+.hero{margin:24px auto 25px;border-radius:24px;background:linear-gradient(115deg,#123b72,#2878d0);color:#fff;padding:38px;display:grid;grid-template-columns:1.5fr .6fr;align-items:center;gap:20px}.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.55;margin:0 0 8px}.hero p{color:#e2efff;margin:0 0 18px;max-width:650px}.hero .cta{display:inline-block;background:white;color:var(--navy);border-radius:10px;padding:9px 17px;font-weight:bold}.heroicon{text-align:center;font-size:90px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.trust div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:12px}.trust b{display:block;color:var(--navy);font-size:13px}
+.head{display:flex;justify-content:space-between;align-items:end;margin:25px 0 12px}.head h2{margin:0;font-size:20px}.head small{color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer;color:#52647e}.chip.active{background:#e5f1ff;border-color:#a9cdf8;color:#1559a7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.pic{height:135px;background:linear-gradient(135deg,#f1f7ff,#e2edfa);display:grid;place-items:center;font-size:55px}.body{padding:13px}.body h3{margin:0 0 5px;font-size:15px}.desc{font-size:12px;color:var(--muted);min-height:43px}.tag{display:inline-block;font-size:10px;color:#1c5c9e;background:#eaf3ff;border-radius:20px;padding:2px 8px;margin:5px 0}.price{font-weight:bold;color:var(--navy);margin:7px 0}.add{width:100%;border:0;background:var(--blue);color:#fff;border-radius:9px;padding:9px;cursor:pointer}
+.notice{background:#fff8e8;border:1px solid #f1d99b;border-radius:13px;padding:13px 15px;color:#72551a;font-size:12px;margin:25px 0}.about{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin:25px 0}.about h2{font-size:18px;margin:0 0 7px}
+footer{background:#102b50;color:#cbd9eb;padding:28px 0;margin-top:35px;font-size:12px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.foot b{font-size:17px;color:#fff}
+.overlay{display:none;position:fixed;inset:0;background:#0f172a88;z-index:10}.overlay.show{display:block}.drawer{position:absolute;left:0;top:0;height:100%;width:min(420px,94vw);background:#fff;padding:20px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#e8eef6;border-radius:8px;padding:7px 11px}.cartrow{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:11px 0;font-size:13px}.qty button{border:1px solid var(--line);background:white;border-radius:6px;padding:1px 8px}.total{font-weight:bold;font-size:18px;margin:18px 0}.checkout{width:100%;border:0;background:#15945b;color:#fff;border-radius:10px;padding:12px;cursor:pointer}.empty{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.links{display:none}.hero{grid-template-columns:1fr;padding:27px}.heroicon{display:none}.search{width:140px}}
+@media(max-width:480px){.nav{height:65px}.brand{font-size:19px}.search{width:105px;font-size:11px}.cartbtn{font-size:11px;padding:8px}.grid{gap:9px}.pic{height:110px;font-size:48px}.body{padding:10px}.desc{min-height:57px}.trust{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="announcement">ویترین من | فروشگاه تخصصی لوازم مراقبت و توانبخشی</div>
+<header><div class="wrap nav">
+<a class="brand" href="#">ویترین <span>من</span></a>
+<nav class="links"><a href="#products">محصولات</a><a href="#guide">راهنمای خرید</a><a href="#contact">تماس با ما</a></nav>
+<div class="actions"><input id="search" class="search" placeholder="جست‌وجوی کالا…" oninput="render()"><button class="cartbtn" onclick="openCart()">🛒 سبد <span id="count">۰</span></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><div><h1>لوازم مراقبت و زندگی روزمره، با انتخاب آگاهانه</h1><p>محصولات مرتبط با مراقبت مثانه، سوند و تجهیزات کمکی برای افراد دارای آسیب نخاعی؛ همراه با توضیحات روشن و امکان پرس‌وجو پیش از سفارش.</p><a class="cta" href="#products">دیدن محصولات</a></div><div class="heroicon">🩺</div></section>
+<div class="trust"><div>🧾 <b>مشخصات شفاف</b>سایز، جنس و نوع کالا را پیش از خرید بررسی کنید.</div><div>💬 <b>پاسخگویی پیش از سفارش</b>برای استعلام موجودی و جزئیات کالا پیام بدهید.</div><div>📦 <b>هماهنگی ارسال</b>هزینه و زمان ارسال پیش از نهایی‌کردن سفارش اعلام می‌شود.</div></div>
+<div class="head"><h2>دسته‌بندی محصولات</h2><small>گروه موردنظر را انتخاب کنید</small></div>
+<div class="filters">
+<button class="chip active" onclick="filterCat('همه',this)">همه</button>
+<button class="chip" onclick="filterCat('سوند و تخلیه مثانه',this)">سوند و تخلیه مثانه</button>
+<button class="chip" onclick="filterCat('کیسه و لوازم ادراری',this)">کیسه و لوازم ادراری</button>
+<button class="chip" onclick="filterCat('مراقبت و بهداشت',this)">مراقبت و بهداشت</button>
+<button class="chip" onclick="filterCat('تجهیزات کمکی',this)">تجهیزات کمکی</button>
+</div>
+<div class="head" id="products"><h2>محصولات فروشگاه</h2><small id="resultCount">۸ محصول نمونه</small></div>
+<div class="grid" id="grid"></div>
+<div class="notice">توجه پزشکی: نوع سوند، سایز، جنس، زمان تعویض و روش استفاده باید مطابق تجویز و آموزش پزشک یا پرستار انتخاب شود. این فروشگاه جایگزین توصیه پزشکی نیست. موجودی، برند، مشخصات، قیمت و شرایط استریل بودن کالاها باید پیش از فروش توسط فروشنده تأیید شوند.</div>
+<section class="about" id="guide"><h2>راهنمای خرید مطمئن</h2><p style="font-size:13px;color:#52647e;margin:0">برای سوند و تجهیزات مرتبط، فقط به عکس محصول اکتفا نکنید. نوع کالا، سایز، جنس، استریل یا غیراستریل بودن، تاریخ انقضا، بسته‌بندی سالم و سازگاری با نیاز و دستور درمانی را بررسی کنید. در صورت تردید، پیش از خرید از کادر درمان راهنمایی بگیرید.</p></section>
+</main>
+<footer><div class="wrap foot"><div><b>ویترین من</b><br>فروشگاه آنلاین تجهیزات مراقبت و توانبخشی</div><div id="contact">پشتیبانی و سفارش: 09308962914<br>واتساپ: <a href="https://wa.me/989308962914">989308962914</a><br>اینستاگرام: به‌زودی</div><div>© تمامی حقوق برای ویترین من محفوظ است.</div></div></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerhead"><h2>سبد خرید</h2><button class="close" onclick="closeCart()">بستن ✕</button></div><div id="cartItems"></div><div class="total" id="total"></div><button class="checkout" onclick="checkout()">درخواست سفارش در واتساپ</button><p style="font-size:11px;color:#718096">ثبت سفارش پس از هماهنگی نهایی می‌شود؛ پرداخت آنلاین هنوز فعال نیست.</p></div></div>
+<script>
+const products=[
+{id:1,name:"سوند نلاتون یکبارمصرف",cat:"سوند و تخلیه مثانه",price:0,emoji:"🧴",desc:"برای تخلیه متناوب مثانه؛ سایز و برند هنگام عرضه درج می‌شود.",tag:"استعلام سایز و موجودی"},
+{id:2,name:"سوند فولی دو راه",cat:"سوند و تخلیه مثانه",price:0,emoji:"🩺",desc:"نوع و جنس محصول باید مطابق نسخه و نیاز مصرف‌کننده بررسی شود.",tag:"استعلام سایز و جنس"},
+{id:3,name:"سوند سیلیکونی",cat:"سوند و تخلیه مثانه",price:0,emoji:"🧪",desc:"مشخصات، سایز و تعداد در بسته پس از تأیید فروشنده درج می‌شود.",tag:"استعلام مشخصات"},
+{id:4,name:"کیسه ادرار ۲ لیتری",cat:"کیسه و لوازم ادراری",price:0,emoji:"💧",desc:"کیسه جمع‌آوری ادرار؛ نوع اتصال و شیر تخلیه را بررسی کنید.",tag:"استعلام موجودی"},
+{id:5,name:"کیسه ادرار پا",cat:"کیسه و لوازم ادراری",price:0,emoji:"🧷",desc:"برای استفاده روزمره؛ ظرفیت و نوع بند باید مشخص شود.",tag:"استعلام ظرفیت"},
+{id:6,name:"زیرانداز بهداشتی یکبارمصرف",cat:"مراقبت و بهداشت",price:0,emoji:"🧻",desc:"محصول کمکی برای محافظت از سطح و مدیریت رطوبت.",tag:"استعلام تعداد در بسته"},
+{id:7,name:"دستکش معاینه",cat:"مراقبت و بهداشت",price:0,emoji:"🧤",desc:"سایز، جنس و تعداد بسته پیش از سفارش اعلام می‌شود.",tag:"استعلام سایز"},
+{id:8,name:"بند و نگهدارنده کیسه ادرار",cat:"تجهیزات کمکی",price:0,emoji:"➰",desc:"لوازم جانبی نگهداری کیسه؛ سازگاری اتصال را بررسی کنید.",tag:"استعلام سازگاری"}
+];
+let cart={},active="همه";const toman=n=>n.toLocaleString("fa-IR")+" تومان";
+function render(){let q=document.getElementById("search").value.trim();let list=products.filter(p=>(active==="همه"||p.cat===active)&&(!q||p.name.includes(q)||p.cat.includes(q)));document.getElementById("grid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="body"><h3>${p.name}</h3><div class="desc">${p.desc}</div><span class="tag">${p.tag}</span><div class="price">${p.price?toman(p.price):"قیمت: به‌زودی / استعلام"}</div><button class="add" onclick="add(${p.id})">افزودن به درخواست خرید</button></div></article>`).join(""):'<div class="empty">محصولی پیدا نشد.</div>';document.getElementById("resultCount").textContent=list.length.toLocaleString("fa-IR")+" محصول";updateCart()}
+function filterCat(cat,el){active=cat;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart()}function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function updateCart(){let es=Object.entries(cart),n=es.reduce((s,[id,q])=>s+q,0);document.getElementById("count").textContent=n.toLocaleString("fa-IR");document.getElementById("cartItems").innerHTML=es.length?es.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cartrow"><div>${p.name}<br><small>${p.price?toman(p.price):"قیمت نیازمند استعلام"}</small></div><div class="qty"><button onclick="change(${id},-1)">−</button> ${q.toLocaleString("fa-IR")} <button onclick="change(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">درخواست خریدی ثبت نشده است.</div>';let sum=es.reduce((s,[id,q])=>s+(products.find(p=>p.id==id).price||0)*q,0);document.getElementById("total").textContent="جمع قیمت‌های مشخص: "+toman(sum)}
+function openCart(){document.getElementById("overlay").classList.add("show")}function closeCart(){document.getElementById("overlay").classList.remove("show")}
+function checkout(){if(!Object.keys(cart).length){alert("ابتدا محصولی انتخاب کنید.");return}let phone="989308962914";let lines=Object.entries(cart).map(([id,q])=>products.find(p=>p.id==id).name+" × "+q);let msg="سلام، برای استعلام و سفارش از فروشگاه ویترین من پیام می‌دهم:\n"+lines.join("\n")+"\nلطفاً قیمت، موجودی، برند و مشخصات کالا را اعلام کنید.";window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank")}
+render();
+</script></body></html>
