@@ -19,6 +19,7 @@ h1{color:#123b72;font-size:24px}.muted{color:#687991;font-size:13px}input,textar
 <input id="email" type="email" placeholder="ایمیل">
 <input id="password" type="password" placeholder="رمز عبور">
 <div class="row"><button id="login">ورود</button><button id="signup" class="secondary">ساخت حساب</button></div>
+<button id="resend" class="secondary">ارسال مجدد ایمیل تأیید</button>
 <p class="muted">اگر تأیید ایمیل فعال باشد، ابتدا ایمیل تأیید را باز کنید و سپس وارد شوید.</p>
 </section>
 <section id="manager" class="hidden">
@@ -52,6 +53,7 @@ async function load(){const {data,error}=await db.from('products').select('*').o
 window.editProduct=id=>{const p=window.rows.find(x=>x.id===id);if(!p)return;$('pid').value=p.id;$('name').value=p.name;$('price').value=p.price;$('stock').value=p.stock;$('category').value=p.category||'';$('image').value=p.image_url||'';$('description').value=p.description||'';window.scrollTo({top:0,behavior:'smooth'})}
 window.deleteProduct=async id=>{if(!confirm('این محصول حذف شود؟'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)say(error.message);else{say('محصول حذف شد.');load()}}
 $('login').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)say(error.message);else check()}
+$('resend').onclick=async()=>{const email=$('email').value.trim();if(!email){say('ابتدا ایمیل حساب را وارد کنید.');return}const {error}=await db.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://mbyn64256-art.github.io/vitrineman/admin.html'}});if(error)say('خطا در ارسال مجدد: '+error.message);else say('درخواست ارسال مجدد ثبت شد. صندوق ورودی و پوشه هرزنامه را بررسی کنید.')}
 $('signup').onclick=async()=>{const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:'https://mbyn64256-art.github.io/vitrineman/admin.html'}});if(error)say(error.message);else say(data.session?'حساب ساخته شد؛ دسترسی مدیر پس از تأیید مالک فعال می‌شود.':'حساب ساخته شد. ایمیل تأیید را باز کنید؛ پس از تأیید به پنل مدیریت برمی‌گردید. سپس ایمیل حساب را برای مالک فروشگاه بفرستید تا دسترسی مدیر فعال شود.')}
 $('logout').onclick=async()=>{await db.auth.signOut();check()}
 $('clear').onclick=()=>{['pid','name','price','stock','category','image','description'].forEach(id=>$(id).value='');$('price').value='0';$('stock').value='0'}
