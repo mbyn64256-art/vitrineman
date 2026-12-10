@@ -25,7 +25,7 @@ footer{background:#102b50;color:#cbd9eb;padding:28px 0;margin-top:35px;font-size
 <div class="announcement">ویترین من | فروشگاه تخصصی لوازم مراقبت و توانبخشی</div>
 <header><div class="wrap nav">
 <a class="brand" href="#">ویترین <span>من</span></a>
-<nav class="links"><a href="#products">محصولات</a><a href="#guide">راهنمای خرید</a><a href="#contact">تماس با ما</a></nav>
+<nav class="links"><a href="#products">محصولات</a><a href="#guide">راهنمای خرید</a><a href="#contact">تماس با ما</a><a href="./admin.html">مدیریت</a></nav>
 <div class="actions"><input id="search" class="search" placeholder="جست‌وجوی کالا…" oninput="render()"><button class="cartbtn" onclick="openCart()">🛒 سبد <span id="count">۰</span></button></div>
 </div></header>
 <main class="wrap">
@@ -46,8 +46,10 @@ footer{background:#102b50;color:#cbd9eb;padding:28px 0;margin-top:35px;font-size
 </main>
 <footer><div class="wrap foot"><div><b>ویترین من</b><br>فروشگاه آنلاین تجهیزات مراقبت و توانبخشی</div><div id="contact">پشتیبانی و سفارش: 09308962914<br>واتساپ: <a href="https://wa.me/989308962914">989308962914</a><br>اینستاگرام: به‌زودی</div><div>© تمامی حقوق برای ویترین من محفوظ است.</div></div></footer>
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerhead"><h2>سبد خرید</h2><button class="close" onclick="closeCart()">بستن ✕</button></div><div id="cartItems"></div><div class="total" id="total"></div><button class="checkout" onclick="checkout()">درخواست سفارش در واتساپ</button><p style="font-size:11px;color:#718096">ثبت سفارش پس از هماهنگی نهایی می‌شود؛ پرداخت آنلاین هنوز فعال نیست.</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const products=[
+const db=supabase.createClient("https://phrlvnppmlofcyjkqmyw.supabase.co","sb_publishable_C4rO_l0UGDeQgPeMJlyt_A_FhJmWlOw");
+const sampleProducts=[
 {id:1,name:"سوند نلاتون یکبارمصرف",cat:"سوند و تخلیه مثانه",price:0,emoji:"🧴",desc:"برای تخلیه متناوب مثانه؛ سایز و برند هنگام عرضه درج می‌شود.",tag:"استعلام سایز و موجودی"},
 {id:2,name:"سوند فولی دو راه",cat:"سوند و تخلیه مثانه",price:0,emoji:"🩺",desc:"نوع و جنس محصول باید مطابق نسخه و نیاز مصرف‌کننده بررسی شود.",tag:"استعلام سایز و جنس"},
 {id:3,name:"سوند سیلیکونی",cat:"سوند و تخلیه مثانه",price:0,emoji:"🧪",desc:"مشخصات، سایز و تعداد در بسته پس از تأیید فروشنده درج می‌شود.",tag:"استعلام مشخصات"},
@@ -57,12 +59,14 @@ const products=[
 {id:7,name:"دستکش معاینه",cat:"مراقبت و بهداشت",price:0,emoji:"🧤",desc:"سایز، جنس و تعداد بسته پیش از سفارش اعلام می‌شود.",tag:"استعلام سایز"},
 {id:8,name:"بند و نگهدارنده کیسه ادرار",cat:"تجهیزات کمکی",price:0,emoji:"➰",desc:"لوازم جانبی نگهداری کیسه؛ سازگاری اتصال را بررسی کنید.",tag:"استعلام سازگاری"}
 ];
-let cart={},active="همه";const toman=n=>n.toLocaleString("fa-IR")+" تومان";
-function render(){let q=document.getElementById("search").value.trim();let list=products.filter(p=>(active==="همه"||p.cat===active)&&(!q||p.name.includes(q)||p.cat.includes(q)));document.getElementById("grid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${p.emoji}</div><div class="body"><h3>${p.name}</h3><div class="desc">${p.desc}</div><span class="tag">${p.tag}</span><div class="price">${p.price?toman(p.price):"قیمت: به‌زودی / استعلام"}</div><button class="add" onclick="add(${p.id})">افزودن به درخواست خرید</button></div></article>`).join(""):'<div class="empty">محصولی پیدا نشد.</div>';document.getElementById("resultCount").textContent=list.length.toLocaleString("fa-IR")+" محصول";updateCart()}
+let products=sampleProducts.slice(),cart={},active="همه";const toman=n=>n.toLocaleString("fa-IR")+" تومان";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function loadProducts(){const {data,error}=await db.from("products").select("*").order("created_at",{ascending:false});if(!error&&data&&data.length){products=data.map((p,i)=>({id:p.id,name:p.name,cat:p.category||"سایر",price:Number(p.price)||0,emoji:"📦",image:p.image_url,desc:p.description||"",tag:"موجودی: "+(p.stock??0)}));render()}else if(error){console.warn("Supabase products:",error.message)}}
+function render(){let q=document.getElementById("search").value.trim();let list=products.filter(p=>(active==="همه"||p.cat===active)&&(!q||p.name.includes(q)||p.cat.includes(q)));document.getElementById("grid").innerHTML=list.length?list.map(p=>`<article class="card"><div class="pic">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" style="max-width:100%;max-height:130px;object-fit:contain">`:p.emoji}</div><div class="body"><h3>${esc(p.name)}</h3><div class="desc">${esc(p.desc)}</div><span class="tag">${esc(p.tag)}</span><div class="price">${p.price?toman(p.price):"قیمت: به‌زودی / استعلام"}</div><button class="add" onclick="add(${p.id})">افزودن به درخواست خرید</button></div></article>`).join(""):'<div class="empty">محصولی پیدا نشد.</div>';document.getElementById("resultCount").textContent=list.length.toLocaleString("fa-IR")+" محصول";updateCart()}
 function filterCat(cat,el){active=cat;document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));el.classList.add("active");render()}
 function add(id){cart[id]=(cart[id]||0)+1;updateCart()}function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
 function updateCart(){let es=Object.entries(cart),n=es.reduce((s,[id,q])=>s+q,0);document.getElementById("count").textContent=n.toLocaleString("fa-IR");document.getElementById("cartItems").innerHTML=es.length?es.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cartrow"><div>${p.name}<br><small>${p.price?toman(p.price):"قیمت نیازمند استعلام"}</small></div><div class="qty"><button onclick="change(${id},-1)">−</button> ${q.toLocaleString("fa-IR")} <button onclick="change(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">درخواست خریدی ثبت نشده است.</div>';let sum=es.reduce((s,[id,q])=>s+(products.find(p=>p.id==id).price||0)*q,0);document.getElementById("total").textContent="جمع قیمت‌های مشخص: "+toman(sum)}
 function openCart(){document.getElementById("overlay").classList.add("show")}function closeCart(){document.getElementById("overlay").classList.remove("show")}
 function checkout(){if(!Object.keys(cart).length){alert("ابتدا محصولی انتخاب کنید.");return}let phone="989308962914";let lines=Object.entries(cart).map(([id,q])=>products.find(p=>p.id==id).name+" × "+q);let msg="سلام، برای استعلام و سفارش از فروشگاه ویترین من پیام می‌دهم:\n"+lines.join("\n")+"\nلطفاً قیمت، موجودی، برند و مشخصات کالا را اعلام کنید.";window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank")}
-render();
+render();loadProducts();
 </script></body></html>
