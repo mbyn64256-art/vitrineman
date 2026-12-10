@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدیریت ویترین من</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f8ff;color:#183252;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+main{max-width:900px;margin:28px auto;padding:0 16px}.panel{background:#fff;border:1px solid #dce8f6;border-radius:16px;padding:20px;margin:14px 0}
+h1{color:#123b72;font-size:24px}.muted{color:#687991;font-size:13px}input,textarea,button{font:inherit;width:100%;padding:11px;border:1px solid #d7e2f0;border-radius:9px;margin:5px 0}textarea{min-height:75px}button{background:#2878d0;color:white;border:0;cursor:pointer;font-weight:bold}.secondary{background:#eaf3ff;color:#174e8c}.danger{background:#b83232}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{border-top:1px solid #e5edf6;padding:12px 0}.item button{width:auto;padding:6px 12px;margin-left:6px}.hidden{display:none}.status{padding:10px;border-radius:8px;background:#edf5ff;margin:8px 0;font-size:13px}
+@media(max-width:600px){.row{grid-template-columns:1fr}main{margin:12px auto}.panel{padding:14px}}
+</style></head>
+<body><main>
+<a href="./index.html">← بازگشت به فروشگاه</a>
+<h1>پنل مدیریت ویترین من</h1>
+<p class="muted">برای مدیریت محصولات ابتدا با ایمیل خود وارد شوید. ساخت حساب به‌تنهایی دسترسی مدیریت نمی‌دهد؛ مدیر باید توسط مالک فروشگاه تأیید شود.</p>
+<div id="status" class="status">در حال اتصال…</div>
+<section id="auth" class="panel">
+<h2>ورود مدیر</h2>
+<input id="email" type="email" placeholder="ایمیل">
+<input id="password" type="password" placeholder="رمز عبور">
+<div class="row"><button id="login">ورود</button><button id="signup" class="secondary">ساخت حساب</button></div>
+<p class="muted">اگر تأیید ایمیل فعال باشد، ابتدا ایمیل تأیید را باز کنید و سپس وارد شوید.</p>
+</section>
+<section id="manager" class="hidden">
+<div class="panel">
+<div class="row"><h2>افزودن / ویرایش محصول</h2><button id="logout" class="secondary">خروج از حساب</button></div>
+<input id="pid" type="hidden">
+<label>نام محصول</label><input id="name" placeholder="مثلاً سوند نلاتون">
+<div class="row"><div><label>قیمت (تومان)</label><input id="price" type="number" min="0" value="0"></div><div><label>موجودی</label><input id="stock" type="number" min="0" value="0"></div></div>
+<div class="row"><div><label>دسته‌بندی</label><input id="category" placeholder="سوند و تخلیه مثانه"></div><div><label>لینک عکس محصول</label><input id="image" type="url" placeholder="https://..."></div></div>
+<label>توضیحات</label><textarea id="description" placeholder="مشخصات و توضیحات محصول"></textarea>
+<div class="row"><button id="save">ذخیره محصول</button><button id="clear" class="secondary">پاک‌کردن فرم</button></div>
+</div>
+<div class="panel"><h2>محصولات ثبت‌شده</h2><div id="list"></div></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const db=supabase.createClient("https://phrlvnppmlofcyjkqmyw.supabase.co","sb_publishable_C4rO_l0UGDeQgPeMJlyt_A_FhJmWlOw");
+const $=id=>document.getElementById(id);
+function say(t){$('status').textContent=t}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function check(){
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){$('auth').classList.remove('hidden');$('manager').classList.add('hidden');say('برای ادامه وارد حساب شوید.');return}
+ const {data,isError,error}=await db.rpc('is_admin');
+ if(error||!data){$('auth').classList.remove('hidden');$('manager').classList.add('hidden');say('این حساب هنوز دسترسی مدیر ندارد. ایمیل حساب را برای مالک فروشگاه بفرستید تا دسترسی مدیر برایتان فعال شود.');return}
+ $('auth').classList.add('hidden');$('manager').classList.remove('hidden');say('ورود مدیر موفق بود.');load();
+}
+async function load(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){say('خطا در دریافت محصولات: '+error.message);return}
+ $('list').innerHTML=data.length?data.map(p=>'<div class="item"><b>'+esc(p.name)+'</b> — '+Number(p.price).toLocaleString('fa-IR')+' تومان | موجودی: '+p.stock+'<br><small>'+esc(p.category||'')+'</small><br><button class="secondary" onclick="editProduct(\''+p.id+'\')">ویرایش</button><button class="danger" onclick="deleteProduct(\''+p.id+'\')">حذف</button></div>').join(''):'هنوز محصولی ثبت نشده است.';window.rows=data}
+window.editProduct=id=>{const p=window.rows.find(x=>x.id===id);if(!p)return;$('pid').value=p.id;$('name').value=p.name;$('price').value=p.price;$('stock').value=p.stock;$('category').value=p.category||'';$('image').value=p.image_url||'';$('description').value=p.description||'';window.scrollTo({top:0,behavior:'smooth'})}
+window.deleteProduct=async id=>{if(!confirm('این محصول حذف شود؟'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)say(error.message);else{say('محصول حذف شد.');load()}}
+$('login').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)say(error.message);else check()}
+$('signup').onclick=async()=>{const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value});if(error)say(error.message);else say(data.session?'حساب ساخته شد؛ دسترسی مدیر پس از تأیید مالک فعال می‌شود.':'حساب ساخته شد. اگر تأیید ایمیل فعال است، ایمیل خود را تأیید کنید؛ سپس ایمیل حساب را برای مالک فروشگاه بفرستید تا مدیرتان کند.')}
+$('logout').onclick=async()=>{await db.auth.signOut();check()}
+$('clear').onclick=()=>{['pid','name','price','stock','category','image','description'].forEach(id=>$(id).value='');$('price').value='0';$('stock').value='0'}
+$('save').onclick=async()=>{const p={name:$('name').value.trim(),price:Number($('price').value||0),stock:Number($('stock').value||0),category:$('category').value.trim(),image_url:$('image').value.trim()||null,description:$('description').value.trim()||null};if(!p.name){say('نام محصول را وارد کنید.');return}let q=$('pid').value?db.from('products').update(p).eq('id',$('pid').value):db.from('products').insert(p);const {error}=await q;if(error)say('خطا: '+error.message);else{say('محصول ذخیره شد.');$('clear').click();load()}}
+db.auth.onAuthStateChange(()=>check());check();
+</script></body></html>
