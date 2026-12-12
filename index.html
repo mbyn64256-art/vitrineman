@@ -77,7 +77,7 @@ function openCart(){document.getElementById("overlay").classList.add("show")}fun
 async function checkout(){
  const entries=Object.entries(cart); if(!entries.length){alert("ابتدا محصولی انتخاب کنید.");return}
  const name=document.getElementById("custName").value.trim(), phone=document.getElementById("custPhone").value.trim(), file=document.getElementById("receiptFile").files[0], msg=document.getElementById("orderMsg"), btn=document.getElementById("placeOrder");
- if(name.length<2||phone.replace(/\\D/g,"").length<8){msg.textContent="نام و شماره تماس معتبر را وارد کن.";return}
+ if(name.length<2||phone.replace(/\D/g,"").length<8){msg.textContent="نام و شماره تماس معتبر را وارد کن.";return}
  if(!file){msg.textContent="لطفاً تصویر رسید پرداخت را انتخاب کن.";return}
  if(file.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)){msg.textContent="فقط عکس JPG، PNG یا WEBP تا ۵ مگابایت مجاز است.";return}
  btn.disabled=true;btn.textContent="در حال ثبت سفارش…";
