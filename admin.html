@@ -49,7 +49,7 @@ async function check(){
  const {data:{session}}=await db.auth.getSession();
  if(!session){$('auth').classList.remove('hidden');$('manager').classList.add('hidden');say('برای ادامه وارد حساب شوید.');return}
  const {data,isError,error}=await db.rpc('is_admin');
- if(error||!data){$('auth').classList.remove('hidden');$('manager').classList.add('hidden');say('این حساب هنوز دسترسی مدیر ندارد. ایمیل حساب را برای مالک فروشگاه بفرستید تا دسترسی مدیر برایتان فعال شود.');return}
+ if(error||!data){$('auth').classList.remove('hidden');$('manager').classList.add('hidden');say('این حساب دسترسی مدیریت ندارد.');return}
  $('auth').classList.add('hidden');$('manager').classList.remove('hidden');say('ورود مدیر موفق بود.');load();
 }
 async function load(){const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});if(error){say('خطا در دریافت محصولات: '+error.message);return}
