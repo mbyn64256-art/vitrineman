@@ -87,9 +87,9 @@ async function checkout(){
   if(up.error)throw up.error;
   const items=entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return {product_id:id,name:p.name,quantity:q,unit_price:p.price||0}});
   const total=items.reduce((s,x)=>s+x.unit_price*x.quantity,0);
-  const ins=await db.from("orders").insert({customer_name:name,customer_phone:phone,customer_address:document.getElementById("custAddress").value.trim()||null,items,total_amount:total,receipt_path:path}).select("id").single();
+  const ins=await db.from("orders").insert({customer_name:name,customer_phone:phone,customer_address:document.getElementById("custAddress").value.trim()||null,items,total_amount:total,receipt_path:path});
   if(ins.error)throw ins.error;
-  cart={};updateCart();msg.textContent="سفارش ثبت شد. کد پیگیری: "+ins.data.id+"؛ پس از بررسی رسید با شما هماهنگ می‌کنیم.";btn.textContent="ثبت شد";
+  cart={};updateCart();msg.textContent="سفارش ثبت شد؛ پس از بررسی رسید با شما هماهنگ می‌کنیم.";btn.textContent="ثبت شد";
  }catch(e){msg.textContent="ثبت سفارش انجام نشد: "+(e.message||"خطای ارتباط") ;btn.textContent="تلاش دوباره";btn.disabled=false}
 }
 render();loadProducts();
