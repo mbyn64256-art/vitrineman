@@ -45,7 +45,14 @@ footer{background:#102b50;color:#cbd9eb;padding:28px 0;margin-top:35px;font-size
 <section class="about" id="guide"><h2>راهنمای خرید مطمئن</h2><p style="font-size:13px;color:#52647e;margin:0">برای سوند و تجهیزات مرتبط، فقط به عکس محصول اکتفا نکنید. نوع کالا، سایز، جنس، استریل یا غیراستریل بودن، تاریخ انقضا، بسته‌بندی سالم و سازگاری با نیاز و دستور درمانی را بررسی کنید. در صورت تردید، پیش از خرید از کادر درمان راهنمایی بگیرید.</p></section>
 </main>
 <footer><div class="wrap foot"><div><b>ویترین من</b><br>فروشگاه آنلاین تجهیزات مراقبت و توانبخشی</div><div id="contact">پشتیبانی و سفارش: 09308962914<br>واتساپ: <a href="https://wa.me/989308962914">989308962914</a><br>اینستاگرام: به‌زودی</div><div>© تمامی حقوق برای ویترین من محفوظ است.</div></div></footer>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerhead"><h2>سبد خرید</h2><button class="close" onclick="closeCart()">بستن ✕</button></div><div id="cartItems"></div><div class="total" id="total"></div><button class="checkout" onclick="checkout()">درخواست سفارش در واتساپ</button><p style="font-size:11px;color:#718096">ثبت سفارش پس از هماهنگی نهایی می‌شود؛ پرداخت آنلاین هنوز فعال نیست.</p></div></div>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><div class="drawer"><div class="drawerhead"><h2>سبد خرید</h2><button class="close" onclick="closeCart()">بستن ✕</button></div><div id="cartItems"></div><div class="total" id="total"></div>
+<div style="border-top:1px solid #e1eaf5;padding-top:12px">
+<label>نام و نام خانوادگی</label><input id="custName" style="width:100%;padding:10px;border:1px solid #ccd9e8;border-radius:8px;margin:5px 0 10px">
+<label>شماره تماس</label><input id="custPhone" type="tel" style="width:100%;padding:10px;border:1px solid #ccd9e8;border-radius:8px;margin:5px 0 10px">
+<label>نشانی تحویل (اختیاری)</label><textarea id="custAddress" rows="2" style="width:100%;padding:10px;border:1px solid #ccd9e8;border-radius:8px;margin:5px 0 10px"></textarea>
+<label>تصویر رسید کارت‌به‌کارت (حداکثر ۵ مگابایت)</label><input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp" style="width:100%;margin:7px 0 12px">
+<button class="checkout" id="placeOrder" onclick="checkout()">ثبت سفارش و ارسال رسید</button>
+<p id="orderMsg" style="font-size:12px;color:#52647e">پس از بررسی واریز توسط مدیر، سفارش تأیید می‌شود.</p></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const db=supabase.createClient("https://phrlvnppmlofcyjkqmyw.supabase.co","sb_publishable_C4rO_l0UGDeQgPeMJlyt_A_FhJmWlOw");
@@ -67,6 +74,23 @@ function filterCat(cat,el){active=cat;document.querySelectorAll(".chip").forEach
 function add(id){cart[id]=(cart[id]||0)+1;updateCart()}function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
 function updateCart(){let es=Object.entries(cart),n=es.reduce((s,[id,q])=>s+q,0);document.getElementById("count").textContent=n.toLocaleString("fa-IR");document.getElementById("cartItems").innerHTML=es.length?es.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cartrow"><div>${p.name}<br><small>${p.price?toman(p.price):"قیمت نیازمند استعلام"}</small></div><div class="qty"><button onclick="change(${id},-1)">−</button> ${q.toLocaleString("fa-IR")} <button onclick="change(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">درخواست خریدی ثبت نشده است.</div>';let sum=es.reduce((s,[id,q])=>s+(products.find(p=>p.id==id).price||0)*q,0);document.getElementById("total").textContent="جمع قیمت‌های مشخص: "+toman(sum)}
 function openCart(){document.getElementById("overlay").classList.add("show")}function closeCart(){document.getElementById("overlay").classList.remove("show")}
-function checkout(){if(!Object.keys(cart).length){alert("ابتدا محصولی انتخاب کنید.");return}let phone="989308962914";let lines=Object.entries(cart).map(([id,q])=>products.find(p=>p.id==id).name+" × "+q);let msg="سلام، برای استعلام و سفارش از فروشگاه ویترین من پیام می‌دهم:\n"+lines.join("\n")+"\nلطفاً قیمت، موجودی، برند و مشخصات کالا را اعلام کنید.";window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank")}
+async function checkout(){
+ const entries=Object.entries(cart); if(!entries.length){alert("ابتدا محصولی انتخاب کنید.");return}
+ const name=document.getElementById("custName").value.trim(), phone=document.getElementById("custPhone").value.trim(), file=document.getElementById("receiptFile").files[0], msg=document.getElementById("orderMsg"), btn=document.getElementById("placeOrder");
+ if(name.length<2||phone.replace(/\\D/g,"").length<8){msg.textContent="نام و شماره تماس معتبر را وارد کن.";return}
+ if(!file){msg.textContent="لطفاً تصویر رسید پرداخت را انتخاب کن.";return}
+ if(file.size>5*1024*1024||!["image/jpeg","image/png","image/webp"].includes(file.type)){msg.textContent="فقط عکس JPG، PNG یا WEBP تا ۵ مگابایت مجاز است.";return}
+ btn.disabled=true;btn.textContent="در حال ثبت سفارش…";
+ try{
+  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg", path=crypto.randomUUID()+"/receipt."+ext;
+  const up=await db.storage.from("order-receipts").upload(path,file,{contentType:file.type,upsert:false});
+  if(up.error)throw up.error;
+  const items=entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return {product_id:id,name:p.name,quantity:q,unit_price:p.price||0}});
+  const total=items.reduce((s,x)=>s+x.unit_price*x.quantity,0);
+  const ins=await db.from("orders").insert({customer_name:name,customer_phone:phone,customer_address:document.getElementById("custAddress").value.trim()||null,items,total_amount:total,receipt_path:path}).select("id").single();
+  if(ins.error)throw ins.error;
+  cart={};updateCart();msg.textContent="سفارش ثبت شد. کد پیگیری: "+ins.data.id+"؛ پس از بررسی رسید با شما هماهنگ می‌کنیم.";btn.textContent="ثبت شد";
+ }catch(e){msg.textContent="ثبت سفارش انجام نشد: "+(e.message||"خطای ارتباط") ;btn.textContent="تلاش دوباره";btn.disabled=false}
+}
 render();loadProducts();
 </script></body></html>
