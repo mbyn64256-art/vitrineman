@@ -12,15 +12,19 @@ h1{color:#123b72;font-size:24px}.muted{color:#687991;font-size:13px}input,textar
 <body><main>
 <a href="./index.html">← بازگشت به فروشگاه</a>
 <h1>پنل مدیریت ویترین من</h1>
-<p class="muted">برای مدیریت محصولات ابتدا با ایمیل خود وارد شوید. ساخت حساب به‌تنهایی دسترسی مدیریت نمی‌دهد؛ مدیر باید توسط مالک فروشگاه تأیید شود.</p>
+<p class="muted">ورود مدیر با نام کاربری و رمز عبور انجام می‌شود. برای راه‌اندازی اولیه، کلید محرمانه تنظیم‌شده در Supabase لازم است.</p>
 <div id="status" class="status">در حال اتصال…</div>
 <section id="auth" class="panel">
 <h2>ورود مدیر</h2>
-<input id="email" type="email" placeholder="ایمیل">
-<input id="password" type="password" placeholder="رمز عبور">
-<div class="row"><button id="login">ورود</button><button id="signup" class="secondary">ساخت حساب</button></div>
-<button id="resend" class="secondary">ارسال مجدد ایمیل تأیید</button>
-<p class="muted">اگر تأیید ایمیل فعال باشد، ابتدا ایمیل تأیید را باز کنید و سپس وارد شوید.</p>
+<input id="username" autocomplete="username" placeholder="نام کاربری" value="admin">
+<input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور">
+<button id="login">ورود</button>
+<div style="border-top:1px solid #e5edf6;margin-top:18px;padding-top:12px">
+<h3>راه‌اندازی اولیه مدیر (فقط یک‌بار)</h3>
+<input id="setupKey" type="password" autocomplete="off" placeholder="کلید ADMIN_SETUP_KEY از Supabase">
+<button id="bootstrap" class="secondary">ساخت حساب مدیر</button>
+<p class="muted">این کلید فقط برای ساخت اولین حساب مدیر استفاده می‌شود. پس از ساخت حساب، این بخش دیگر قابل استفاده نیست.</p>
+</div>
 </section>
 <section id="manager" class="hidden">
 <div class="panel">
@@ -52,9 +56,9 @@ async function load(){const {data,error}=await db.from('products').select('*').o
  $('list').innerHTML=data.length?data.map(p=>'<div class="item"><b>'+esc(p.name)+'</b> — '+Number(p.price).toLocaleString('fa-IR')+' تومان | موجودی: '+p.stock+'<br><small>'+esc(p.category||'')+'</small><br><button class="secondary" onclick="editProduct(\''+p.id+'\')">ویرایش</button><button class="danger" onclick="deleteProduct(\''+p.id+'\')">حذف</button></div>').join(''):'هنوز محصولی ثبت نشده است.';window.rows=data}
 window.editProduct=id=>{const p=window.rows.find(x=>x.id===id);if(!p)return;$('pid').value=p.id;$('name').value=p.name;$('price').value=p.price;$('stock').value=p.stock;$('category').value=p.category||'';$('image').value=p.image_url||'';$('description').value=p.description||'';window.scrollTo({top:0,behavior:'smooth'})}
 window.deleteProduct=async id=>{if(!confirm('این محصول حذف شود؟'))return;const {error}=await db.from('products').delete().eq('id',id);if(error)say(error.message);else{say('محصول حذف شد.');load()}}
-$('login').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error)say(error.message);else check()}
-$('resend').onclick=async()=>{const email=$('email').value.trim();if(!email){say('ابتدا ایمیل حساب را وارد کنید.');return}const {error}=await db.auth.resend({type:'signup',email,options:{emailRedirectTo:'https://mbyn64256-art.github.io/vitrineman/admin.html'}});if(error)say('خطا در ارسال مجدد: '+error.message);else say('درخواست ارسال مجدد ثبت شد. صندوق ورودی و پوشه هرزنامه را بررسی کنید.')}
-$('signup').onclick=async()=>{const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:'https://mbyn64256-art.github.io/vitrineman/admin.html'}});if(error)say(error.message);else say(data.session?'حساب ساخته شد؛ دسترسی مدیر پس از تأیید مالک فعال می‌شود.':'حساب ساخته شد. ایمیل تأیید را باز کنید؛ پس از تأیید به پنل مدیریت برمی‌گردید. سپس ایمیل حساب را برای مالک فروشگاه بفرستید تا دسترسی مدیر فعال شود.')}
+const adminEmail='admin@vitrineman.invalid';
+$('login').onclick=async()=>{const username=$('username').value.trim();if(username!=='admin'){say('نام کاربری یا رمز عبور اشتباه است.');return}const {error}=await db.auth.signInWithPassword({email:adminEmail,password:$('password').value});if(error)say('ورود ناموفق بود؛ نام کاربری و رمز را بررسی کنید.');else check()}
+$('bootstrap').onclick=async()=>{const password=$('password').value;const setupKey=$('setupKey').value;if($('username').value.trim()!=='admin'||password.length<12||!setupKey){say('نام کاربری admin، رمز حداقل ۱۲ کاراکتری و کلید راه‌اندازی را وارد کنید.');return}$('bootstrap').disabled=true;say('در حال ساخت حساب مدیر…');try{const response=await fetch('https://phrlvnppmlofcyjkqmyw.supabase.co/functions/v1/admin-bootstrap',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_C4rO_l0UGDeQgPeMJlyt_A_FhJmWlOw'},body:JSON.stringify({username:'admin',password,setup_key:setupKey})});const result=await response.json();if(!response.ok){say(result.error||'راه‌اندازی انجام نشد.');return}say('حساب مدیر ساخته شد؛ در حال ورود…');const {error}=await db.auth.signInWithPassword({email:adminEmail,password});if(error)say('حساب ساخته شد اما ورود خودکار انجام نشد؛ اکنون با نام کاربری admin وارد شوید.');else check()}catch(e){say('ارتباط با سرور برقرار نشد. دوباره تلاش کنید.')}finally{$('bootstrap').disabled=false;$('setupKey').value=''}}
 $('logout').onclick=async()=>{await db.auth.signOut();check()}
 $('clear').onclick=()=>{['pid','name','price','stock','category','image','description'].forEach(id=>$(id).value='');$('price').value='0';$('stock').value='0'}
 $('save').onclick=async()=>{const p={name:$('name').value.trim(),price:Number($('price').value||0),stock:Number($('stock').value||0),category:$('category').value.trim(),image_url:$('image').value.trim()||null,description:$('description').value.trim()||null};if(!p.name){say('نام محصول را وارد کنید.');return}let q=$('pid').value?db.from('products').update(p).eq('id',$('pid').value):db.from('products').insert(p);const {error}=await q;if(error)say('خطا: '+error.message);else{say('محصول ذخیره شد.');$('clear').click();load()}}
